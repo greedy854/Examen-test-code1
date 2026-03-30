@@ -1,0 +1,35 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #0f0f0f;
+  --surface:    #181818;
+  --surface2:   #202020;
+  --border:     #2c2c2c;
+  --pink:       #e040fb;
+  --pink-dim:   rgba(224, 64, 251, 0.12);
+  --pink-glow:  rgba(224, 64, 251, 0.4);
+  --pink-light: #f06fff;
+  --text:       #efefef;
+  --text-dim:   #777;
+  --text-mid:   #aaa;
+  --header-h:   54px;
+  --panel-w:    300px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { height: 100%; display: flex; flex-direction: column; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+button { cursor: pointer; font-family: 'DM Sans', sans-serif; }
+select { font-family: 'DM Sans', sans-serif; }

@@ -1,0 +1,98 @@
+.header {
+  position:fixed; top:0; left:0; right:0; height:var(--header-h);
+  background:rgba(8,11,15,0.8);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+  z-index:100;
+}
+
+.headerInner {
+  height:100%; display:flex; align-items:center;
+  padding:0 20px; gap:16px;
+}
+
+/* Pink animated bottom line */
+.progressLine {
+  position:absolute; bottom:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent 0%, var(--pink) 40%, var(--cyan) 60%, transparent 100%);
+  background-size:200% 100%;
+  animation:gradientShift 4s ease-in-out infinite;
+  opacity:0.5;
+}
+
+/* ── Burger ─────────────────────────────────────────────────── */
+.burger {
+  background:none; border:none; padding:6px; border-radius:8px;
+  display:flex; flex-direction:column; gap:5px; flex-shrink:0;
+  transition:background 0.2s;
+}
+.burger:hover { background:rgba(224,64,251,0.08); }
+.burger span {
+  display:block; border-radius:2px;
+  transition:all 0.35s var(--ease-spring);
+  transform-origin:center;
+}
+.burger span:nth-child(1) { width:20px; height:1.5px; background:var(--text); }
+.burger span:nth-child(2) { width:14px; height:1.5px; background:var(--pink); }
+.burger span:nth-child(3) { width:18px; height:1.5px; background:var(--text); }
+.burger:hover span { background:var(--pink); width:20px; }
+.burgerOpen span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); background:var(--pink); width:20px; }
+.burgerOpen span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.burgerOpen span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); background:var(--pink); width:20px; }
+
+/* ── Title ──────────────────────────────────────────────────── */
+.titleArea { animation:fadeDown 0.3s var(--ease-out) both; }
+
+.brand { display:flex; align-items:center; gap:10px; }
+.brandDot {
+  width:8px; height:8px; border-radius:50%;
+  background:linear-gradient(135deg, var(--pink), var(--cyan));
+  box-shadow:0 0 12px var(--pink-glow);
+  animation:glowPulse 2.5s ease-in-out infinite;
+}
+.brandName {
+  font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:500;
+  letter-spacing:0.5px; color:var(--text);
+}
+
+.backBtn {
+  background:none; border:none; color:var(--text-mid);
+  font-size:14px; font-weight:500; display:flex; align-items:center; gap:6px;
+  transition:color 0.2s, gap 0.2s var(--ease-spring); border-radius:6px; padding:4px 0;
+}
+.backBtn:hover { color:var(--text); gap:10px; }
+
+/* ── Right actions ──────────────────────────────────────────── */
+.actions { margin-left:auto; display:flex; align-items:center; gap:12px; }
+
+.floors {
+  display:flex; gap:2px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);
+  border-radius:10px; padding:3px;
+}
+.floorBtn {
+  width:28px; height:26px; background:none; border:none;
+  color:var(--text-dim); font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700;
+  border-radius:7px; transition:all 0.2s var(--ease-spring); position:relative; overflow:hidden;
+}
+.floorBtn:hover { color:var(--text); background:rgba(255,255,255,0.05); }
+.floorActive {
+  background:linear-gradient(135deg, var(--pink2), var(--pink)) !important;
+  color:#fff !important;
+  box-shadow:0 2px 12px var(--pink-glow);
+}
+
+/* Animated logo mark */
+.logoMark { position:relative; width:28px; height:28px; }
+.logoDot {
+  position:absolute; inset:9px; border-radius:50%;
+  background:linear-gradient(135deg,var(--pink2),var(--pink));
+  box-shadow:0 0 10px var(--pink-glow);
+}
+.logoRing {
+  position:absolute; inset:3px; border-radius:50%;
+  border:1px solid rgba(224,64,251,0.4);
+  animation:rotate 8s linear infinite;
+  border-style:dashed;
+}

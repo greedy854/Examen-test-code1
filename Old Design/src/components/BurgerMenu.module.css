@@ -1,0 +1,62 @@
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease; backdrop-filter: blur(2px);
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+
+.drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 300px;
+  background: var(--surface); border-right: 1px solid var(--border);
+  z-index: 201; transform: translateX(-100%);
+  transition: transform 0.36s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.drawer.open { transform: translateX(0); box-shadow: 4px 0 40px rgba(0,0,0,0.6); }
+
+.drawerHeader {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.closeBtn {
+  background: none; border: none; padding: 4px;
+  display: flex; flex-direction: column; gap: 5px; width: fit-content;
+}
+.closeBtn span {
+  display: block; width: 22px; height: 2px; background: var(--text);
+  border-radius: 1px; transition: transform 0.28s ease, opacity 0.2s ease; transform-origin: center;
+}
+.closeBtn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.closeBtn.open span:nth-child(2) { opacity: 0; }
+.closeBtn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.drawerTitleWrap {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.drawerTitle {
+  font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700;
+}
+.drawerIcon { color: var(--text-dim); font-size: 14px; }
+
+.navList { list-style: none; padding: 12px 0; flex: 1; overflow-y: auto; }
+
+.navItem {
+  width: 100%; background: none; border: none; color: var(--text);
+  font-size: 15px; font-family: 'DM Sans', sans-serif; font-weight: 400;
+  text-align: left; padding: 13px 24px;
+  display: flex; align-items: center; gap: 14px;
+  transition: all 0.18s; position: relative; cursor: pointer;
+}
+.navItem::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0; background: var(--pink); transition: width 0.2s;
+}
+.navItem:hover { color: var(--text); background: var(--surface2); padding-left: 30px; }
+.navItem:hover::before { width: 3px; }
+.navItem.activeItem { color: var(--pink); background: var(--surface2); }
+.navItem.activeItem::before { width: 3px; }
+
+.navIcon { font-size: 13px; color: var(--text-dim); width: 18px; text-align: center; flex-shrink: 0; }

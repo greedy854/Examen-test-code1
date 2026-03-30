@@ -1,0 +1,148 @@
+.panel {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.panelTitle {
+  padding: 16px 18px 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.item {
+  border-bottom: 1px solid var(--border);
+}
+
+.itemHeader {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  text-align: left;
+  transition: background 0.15s;
+  gap: 8px;
+}
+.itemHeader:hover { background: var(--surface2); }
+.itemHeader.active .itemName { color: var(--pink); }
+
+.itemName {
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color 0.2s;
+  line-height: 1.3;
+}
+
+.chevron {
+  color: var(--text-dim);
+  font-size: 10px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.2s;
+}
+.chevronOpen {
+  transform: rotate(180deg);
+  color: var(--pink);
+}
+
+/* Accordion body */
+.itemBody {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--bg);
+}
+.itemBodyOpen {
+  max-height: 280px;
+}
+
+.inner {
+  padding: 14px 18px 18px;
+}
+
+.actTag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'Space Mono', monospace;
+  color: var(--pink);
+  background: var(--pink-dim);
+  border: 1px solid rgba(224,64,251,0.3);
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.activiteit {
+  font-size: 12px;
+  color: #c070e0;
+  font-style: italic;
+  margin-bottom: 13px;
+  line-height: 1.5;
+}
+
+.infoTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+.infoTable tr + tr td { padding-top: 3px; }
+.infoKey {
+  font-size: 12px;
+  color: var(--text-dim);
+  padding-right: 14px;
+  width: 52px;
+  white-space: nowrap;
+  vertical-align: top;
+  padding-bottom: 2px;
+}
+.infoVal {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.code {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--pink);
+  background: var(--pink-dim);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.mapBtn {
+  background: none;
+  border: 1px solid var(--pink);
+  color: var(--pink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.2px;
+}
+.mapBtn:hover {
+  background: var(--pink);
+  color: #000;
+  box-shadow: 0 0 14px var(--pink-glow);
+}

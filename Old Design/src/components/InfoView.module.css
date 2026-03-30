@@ -1,0 +1,58 @@
+.wrap { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+
+.header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px 24px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.headerIcon { font-size: 18px; color: var(--text); }
+.headerTitle { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 600; }
+
+.list { overflow-y: auto; flex: 1; }
+
+.item { border-bottom: 1px solid var(--border); }
+
+.itemBtn {
+  width: 100%; background: none; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; text-align: left; transition: background 0.15s;
+}
+.itemBtn:hover { background: var(--surface2); }
+.itemBtnOpen { background: var(--surface2); }
+.itemBtnOpen .itemName { color: var(--pink); }
+
+.itemName { font-size: 14px; font-weight: 500; color: var(--text); transition: color 0.2s; }
+.chevron { color: var(--text-dim); font-size: 11px; flex-shrink: 0; }
+
+.itemBody { padding: 4px 24px 20px; background: var(--bg); }
+
+.desc { font-size: 13px; color: var(--text-mid); line-height: 1.55; margin-bottom: 16px; }
+
+.subLabel { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+
+.carriere { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.carItem {
+  display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text);
+}
+.radio {
+  width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--text-dim); flex-shrink: 0;
+}
+.imgPlaceholder {
+  margin-left: auto; width: 80px; height: 44px;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 3px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.imgX { color: var(--border); font-size: 16px; }
+
+.infoGrid {
+  display: grid; grid-template-columns: 60px 1fr; gap: 4px 8px;
+  font-size: 13px; margin-bottom: 16px;
+}
+.infoKey { color: var(--text-dim); }
+.infoVal { color: var(--text); font-weight: 500; }
+
+.mapBtn {
+  background: none; border: 1px solid var(--pink); color: var(--pink);
+  font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 5px;
+  cursor: pointer; transition: all 0.2s;
+}
+.mapBtn:hover { background: var(--pink); color: #000; }

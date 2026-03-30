@@ -1,0 +1,55 @@
+.wrap { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+
+.header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px 24px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.headerIcon { font-size: 14px; width: 18px; height: 18px; background: var(--text); display: inline-block; border-radius: 2px; }
+.headerTitle { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 600; }
+
+.filterRow {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding: 12px 24px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.select {
+  background: var(--bg); border: 1px solid var(--border); color: var(--text);
+  font-size: 12px; padding: 6px 28px 6px 10px; border-radius: 6px;
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23777'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+.select:focus { outline: none; border-color: var(--pink); }
+
+.timeline { overflow-y: auto; flex: 1; padding: 8px 0; }
+.empty { padding: 24px; color: var(--text-dim); font-size: 13px; }
+
+.timeGroup { display: flex; padding: 0 24px; min-height: 40px; }
+
+.timeLabel {
+  width: 56px; flex-shrink: 0; display: flex; align-items: flex-start;
+  gap: 8px; padding-top: 10px; position: relative;
+}
+/* vertical line */
+.timeLabel::after {
+  content: ''; position: absolute; left: 7px; top: 22px; bottom: -100%;
+  width: 2px; background: var(--pink); opacity: 0.35;
+}
+.timeDot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--pink); flex-shrink: 0; margin-top: 2px;
+  box-shadow: 0 0 8px var(--pink-glow);
+}
+.timeText {
+  font-family: 'Space Mono', monospace; font-size: 12px;
+  color: var(--text); font-weight: 700; white-space: nowrap;
+}
+
+.timeItems { flex: 1; padding: 6px 0 6px 12px; display: flex; flex-direction: column; gap: 3px; }
+
+.actItem {
+  display: flex; gap: 6px; font-size: 12px;
+  padding: 4px 10px; background: var(--surface2);
+  border-radius: 4px; border-left: 2px solid var(--border);
+}
+.actOpl { color: var(--text-mid); }
+.actType { color: var(--text); font-weight: 500; }
